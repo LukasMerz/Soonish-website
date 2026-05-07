@@ -1,26 +1,36 @@
 :root {
-  --bg: #faf8f3;
-  --bg-soft: #f3efe6;
-  --fg: #1c1c1e;
-  --fg-soft: #3c3c3e;
-  --muted: #71717a;
-  --hairline: rgba(28, 28, 30, 0.08);
-  --accent: #5c7a5d;
-  --accent-soft: rgba(92, 122, 93, 0.12);
+  /* Soonish palette: cream surface, plum ink, honey accent.
+     Mirrors assets/brand/colors.md so app icon, feature graphic,
+     and website read as the same product. */
+  --bg: #F7F1E5;
+  --bg-soft: #EDE3D0;
+  --fg: #221F3D;
+  --fg-soft: #3a345c;
+  --muted: #7A6E9B;
+  --hairline: rgba(34, 31, 61, 0.10);
+  --track: rgba(122, 110, 155, 0.30);
+  --accent: #E8B96E;
+  --accent-soft: rgba(232, 185, 110, 0.20);
+  --primary: #4B3A6E;
+  --primary-fg: #F7F1E5;
   --max: 760px;
   --radius: 14px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0d0d0f;
-    --bg-soft: #16161a;
-    --fg: #ecebe6;
-    --fg-soft: #c8c7c2;
-    --muted: #8a8a8f;
-    --hairline: rgba(255, 255, 255, 0.08);
-    --accent: #a8c6a9;
-    --accent-soft: rgba(168, 198, 169, 0.14);
+    /* Plum-deep bg matches the app icon background; honey is the CTA. */
+    --bg: #4B3A6E;
+    --bg-soft: #332552;
+    --fg: #F7F1E5;
+    --fg-soft: #d8cdb8;
+    --muted: #a399c4;
+    --hairline: rgba(247, 241, 229, 0.12);
+    --track: #6E5E94;
+    --accent: #E8B96E;
+    --accent-soft: rgba(232, 185, 110, 0.18);
+    --primary: #E8B96E;
+    --primary-fg: #4B3A6E;
   }
 }
 
@@ -94,12 +104,12 @@ header.site nav a:hover { color: var(--fg); }
 }
 .bar {
   height: 6px; border-radius: 3px;
-  background: var(--hairline); overflow: hidden;
+  background: var(--track); overflow: hidden;
   position: relative;
 }
 .bar > i {
   display: block; height: 100%;
-  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--fg)));
+  background: var(--accent);
   border-radius: 3px;
   transition: width 0.6s ease;
 }
@@ -109,7 +119,7 @@ header.site nav a:hover { color: var(--fg); }
 .cta {
   display: inline-flex; align-items: center;
   padding: 0.7rem 1.15rem;
-  background: var(--fg); color: var(--bg);
+  background: var(--primary); color: var(--primary-fg);
   text-decoration: none; border-radius: 999px;
   font-size: 0.95rem; font-weight: 500;
   transition: transform 0.15s ease, opacity 0.15s ease;
