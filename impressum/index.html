@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum — Soonish</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header class="site">
+      <a class="brand" href="/">Soonish</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/privacy/">Datenschutz</a>
+      </nav>
+    </header>
+
+    <h1>Impressum</h1>
+    <p class="muted">Angaben gemäss schweizerischem Recht sowie § 5 TMG (für Nutzerinnen und Nutzer aus Deutschland)</p>
+
+    <h2>Anbieter</h2>
+    <p>
+      Lukas Merz<br>
+      <span class="muted">[Strasse und Hausnummer]<br>[PLZ Ort]<br>Schweiz</span>
+    </p>
+
+    <h2>Kontakt</h2>
+    <p>
+      E-Mail: <a href="mailto:lukas@mrz.email">lukas@mrz.email</a>
+    </p>
+
+    <h2>Verantwortlich für den Inhalt</h2>
+    <p>Lukas Merz (Anschrift wie oben)</p>
+
+    <h2>Haftungsausschluss</h2>
+    <p>
+      Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für die Richtigkeit,
+      Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen
+      werden. Für Inhalte externer Links sind ausschliesslich deren Betreiber
+      verantwortlich.
+    </p>
+
+    <footer>
+      <span>&copy; <span id="y"></span> Soonish</span>
+      <span><a href="/">Home</a> &middot; <a href="/privacy/">Datenschutz</a></span>
+    </footer>
+  </main>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>

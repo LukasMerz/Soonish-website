@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soonish — Calm countdowns</title>
+  <meta name="description" content="Soonish — calm countdowns for Android. No notifications, no accounts, no tracking.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header class="site">
+      <a class="brand" href="/">Soonish</a>
+      <nav>
+        <a href="/privacy/">Privacy</a>
+        <a href="/impressum/">Impressum</a>
+      </nav>
+    </header>
+
+    <h1>Soonish</h1>
+    <p class="lede">Calm countdowns. No notifications. No accounts. Just the days, made visible.</p>
+
+    <p>
+      Soonish shows live progress bars for the day, week, month, and year you're currently in,
+      alongside the custom events you care about — a trip, a deadline, a birthday. Everything
+      stays on your phone.
+    </p>
+
+    <p>
+      <a class="cta" href="#">Get it on Google Play</a>
+    </p>
+
+    <h2>What it doesn't do</h2>
+    <ul>
+      <li>No push notifications.</li>
+      <li>No accounts, no sign-in, no cloud sync.</li>
+      <li>No analytics, no tracking, no ads.</li>
+    </ul>
+
+    <footer>
+      <span>&copy; <span id="y"></span> Soonish</span>
+      <span><a href="/privacy/">Privacy</a> &middot; <a href="/impressum/">Impressum</a></span>
+    </footer>
+  </main>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
