@@ -4,44 +4,155 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Soonish — Calm countdowns</title>
-  <meta name="description" content="Soonish — calm countdowns for Android. No notifications, no accounts, no tracking.">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="description" content="Soonish — calm countdowns for Android. Day, week, month, year — and the events you care about. No notifications. No accounts. No tracking.">
+  <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <header class="site">
-      <a class="brand" href="/">Soonish</a>
+      <a class="brand" href="./">Soonish</a>
       <nav>
-        <a href="/privacy/">Privacy</a>
-        <a href="/impressum/">Impressum</a>
+        <a href="privacy/">Privacy</a>
+        <a href="impressum/">Impressum</a>
       </nav>
     </header>
 
-    <h1>Soonish</h1>
-    <p class="lede">Calm countdowns. No notifications. No accounts. Just the days, made visible.</p>
+    <section class="hero">
+      <h1>Days,<br>made&nbsp;visible.</h1>
+      <p class="lede">
+        Calm countdowns for Android. The cycles you're in right now,
+        and the moments you're waiting for — quietly, on your home screen.
+      </p>
 
-    <p>
-      Soonish shows live progress bars for the day, week, month, and year you're currently in,
-      alongside the custom events you care about — a trip, a deadline, a birthday. Everything
-      stays on your phone.
-    </p>
+      <div class="cycles" aria-label="Live progress demo">
+        <div class="cycle" data-cycle="day">
+          <span class="label">Day</span>
+          <span class="bar"><i></i></span>
+          <span class="pct">—</span>
+        </div>
+        <div class="cycle" data-cycle="week">
+          <span class="label">Week</span>
+          <span class="bar"><i></i></span>
+          <span class="pct">—</span>
+        </div>
+        <div class="cycle" data-cycle="month">
+          <span class="label">Month</span>
+          <span class="bar"><i></i></span>
+          <span class="pct">—</span>
+        </div>
+        <div class="cycle" data-cycle="year">
+          <span class="label">Year</span>
+          <span class="bar"><i></i></span>
+          <span class="pct">—</span>
+        </div>
+      </div>
 
-    <p>
-      <a class="cta" href="#">Get it on Google Play</a>
-    </p>
+      <div class="cta-row">
+        <a class="cta" href="#" aria-disabled="true">Get it on Google Play <span class="pill">Soon</span></a>
+      </div>
+    </section>
 
-    <h2>What it doesn't do</h2>
-    <ul>
-      <li>No push notifications.</li>
-      <li>No accounts, no sign-in, no cloud sync.</li>
-      <li>No analytics, no tracking, no ads.</li>
-    </ul>
+    <section class="block">
+      <h2>Quietly counting</h2>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Cycle progress</h3>
+          <p>Day, week, month, year — live progress bars for the time you're already inside.</p>
+        </div>
+        <div class="feature">
+          <h3>Custom events</h3>
+          <p>Add a trip, a deadline, a birthday. One-time or yearly. Symbol per holiday for the packs you choose.</p>
+        </div>
+        <div class="feature">
+          <h3>Home-screen widgets</h3>
+          <p>Every Android widget size. Pick the ones that matter, glance at them, move on.</p>
+        </div>
+        <div class="feature">
+          <h3>Share as story card</h3>
+          <p>Long-press a countdown, get a vertical 9:16 image. Drop it into wherever you share things.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What it doesn't do</h2>
+      <p class="poem">
+        <span class="strike">Push notifications.</span><br>
+        <span class="strike">Accounts and sign-in.</span><br>
+        <span class="strike">Cloud sync.</span><br>
+        <span class="strike">Analytics. Tracking. Ads.</span>
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>One purchase. Once.</h2>
+      <div class="tier-row">
+        <div class="tier">
+          <h3>Free</h3>
+          <p class="price">CHF 0</p>
+          <ul>
+            <li>Cycle tiles (day · week · month · year)</li>
+            <li>Up to 10 custom events</li>
+            <li>Default widget</li>
+          </ul>
+        </div>
+        <div class="tier plus">
+          <h3>Plus</h3>
+          <p class="price">CHF 2.90 <span class="unit">one-time</span></p>
+          <ul>
+            <li>Unlimited custom events</li>
+            <li>Multiple widgets &amp; themes</li>
+            <li>Holiday packs</li>
+            <li>Share as story card</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:1.25rem;">
+        The free tier is genuinely useful. Plus is additive — extras and organisation, never a throttle. No subscription, ever.
+      </p>
+    </section>
 
     <footer>
-      <span>&copy; <span id="y"></span> Soonish</span>
-      <span><a href="/privacy/">Privacy</a> &middot; <a href="/impressum/">Impressum</a></span>
+      <span>&copy; <span id="y"></span> Soonish &middot; Made in Switzerland</span>
+      <span><a href="privacy/">Privacy</a> &middot; <a href="impressum/">Impressum</a></span>
     </footer>
   </main>
-  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    function updateCycles() {
+      const now = new Date();
+
+      const startOfDay = new Date(now); startOfDay.setHours(0,0,0,0);
+      const dayMs = 24 * 60 * 60 * 1000;
+      const day = (now - startOfDay) / dayMs;
+
+      // Week starts Monday (CH/DE convention).
+      const dow = (now.getDay() + 6) % 7;
+      const startOfWeek = new Date(startOfDay);
+      startOfWeek.setDate(startOfDay.getDate() - dow);
+      const week = (now - startOfWeek) / (7 * dayMs);
+
+      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      const month = (now - startOfMonth) / (startOfNextMonth - startOfMonth);
+
+      const startOfYear = new Date(now.getFullYear(), 0, 1);
+      const startOfNextYear = new Date(now.getFullYear() + 1, 0, 1);
+      const year = (now - startOfYear) / (startOfNextYear - startOfYear);
+
+      const map = { day, week, month, year };
+      for (const cycle of document.querySelectorAll(".cycle")) {
+        const v = map[cycle.dataset.cycle];
+        cycle.querySelector(".bar > i").style.width = (v * 100).toFixed(2) + "%";
+        cycle.querySelector(".pct").textContent = Math.round(v * 100) + "%";
+      }
+    }
+    updateCycles();
+    setInterval(updateCycles, 30 * 1000);
+  </script>
 </body>
 </html>
